@@ -56,7 +56,7 @@
         </div>
     </section>
 
-    <section class="container section">
+    <section class="container hero">
         <h2 class="section-title"> Nossos queridinhos </h2>
         <div class="product-grid" id="product-list"></div>
         <p class="center">
@@ -76,8 +76,8 @@
 
 <script>
     const product_list = document.getElementById("product-list");
-    window.addEventListener("load", function() {
         product_list.innerHTML = "";
+    window.addEventListener("load", function() {
         for (let i = 0; i < 3; i++) {
             let item = lista[i];
             product_list.append(item.card());

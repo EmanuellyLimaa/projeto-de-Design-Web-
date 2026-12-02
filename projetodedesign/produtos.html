@@ -46,14 +46,6 @@
         <button class="filter-btn active" type="button" data-type="todos">
             Todos
         </button>
-
-        <button class="filter-btn" type="button" data-type="po">
-            Em pó
-        </button>
-
-        <button class="filter-btn" type="button" data-type="cremoso">
-            Cremoso
-        </button>
     </div>
 
     <section class="product-grid" id="product-list"></section>
@@ -72,7 +64,7 @@
 <script src="./script.js"></script>
 
 <script>
-    const product_list = document.getElementById(product_list);
+    const product_list = document.getElementById("product-list");
     const busca = document.getElementById("busca");
     busca.addEventListener("submit", function(e){
         product_list.innerHTML = "";

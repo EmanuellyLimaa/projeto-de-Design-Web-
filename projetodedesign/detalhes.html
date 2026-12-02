@@ -42,26 +42,14 @@
 <script src="./script.js"></script>
 
 <script>
-    window.addEventListener("load", function() {
-        const product_details =
-            document.getElementById("product-details");
-
-        const parametros =
-            new URLSearchParams(window.location.search);
-
-        const id = Number(parametros.get("id"));
-
-        const item = lista.find(function(produto) {
-            return produto.id === id;
-        });
-
-        if (item) {
-            product_details.innerHTML = item.detalhe();
-        } else {
-            product_details.innerHTML =
-                "<p>Produto não encontrado. Volte ao catálogo e escolha um blush.</p>";
-        }
-    });
+    window.addEventListener("load", function(e){
+    const dog_details = document.getElementById("product-details");
+    let parametros = window.location.search;
+    let pos = parametros.indexOf("=");
+    let id = parametros.substring(pos+1);
+    let item = lista.find(item => item.id == id);
+    product_details.innerHTML = item.detalhe();
+  })
 </script>
 
 </body>
