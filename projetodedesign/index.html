@@ -76,10 +76,8 @@
 
 <script>
     const product_list = document.getElementById("product-list");
-
     window.addEventListener("load", function() {
         product_list.innerHTML = "";
-
         for (let i = 0; i < 3; i++) {
             let item = lista[i];
             product_list.append(item.card());

@@ -31,7 +31,7 @@
         <p> Três opções delicadas para completar sua make. </p>
     </section>
 
-    <form id="busca" class="filters">
+    <form id="busca" class="search-form">
         <input
             type="search"
             name="nome"
@@ -39,7 +39,7 @@
             placeholder="⌕ Buscar produtos..."
             aria-label="Buscar produtos">
 
-        <button class="btn" type="submit"> Buscar </button>
+        <button class="submit" type="btn"> Buscar </button>
     </form>
 
     <div class="category-filters">
@@ -72,55 +72,29 @@
 <script src="./script.js"></script>
 
 <script>
-    const product_list = document.getElementById("product-list");
+    const product_list = document.getElementById(product_list);
     const busca = document.getElementById("busca");
-    const empty_message = document.getElementById("empty-message");
-
-    let categoriaAtual = "todos";
-
-    function mostrarProdutos() {
+    busca.addEventListener("submit", function(e){
         product_list.innerHTML = "";
-
-        const nome = busca.nome.value.toLowerCase().trim();
-
-        let encontrados = lista.filter(function(item) {
-            const combinaNome = item.nome.toLowerCase().includes(nome);
-
-            const combinaCategoria =
-                categoriaAtual === "todos" ||
-                item.categoria === categoriaAtual;
-
-            return combinaNome && combinaCategoria;
-        });
-
-        encontrados.forEach(function(item) {
-            product_list.append(item.card());
-        });
-
-        empty_message.hidden = encontrados.length > 0;
-    }
-
-    busca.addEventListener("submit", function(e) {
         e.preventDefault();
-        mostrarProdutos();
-    });
 
-    busca.nome.addEventListener("input", mostrarProdutos);
+        let nome = busca.nome.value.toLowerCase().trim();
+        for(let i = 0; i< lista.length; i++){
+             let item = lista[i];
+             if (item.nome.toLowerCase().includes(nome)){
+                product_list.append(item.card());
+            }
+        }
 
-    document.querySelectorAll(".filter-btn").forEach(function(botao) {
-        botao.addEventListener("click", function() {
-            categoriaAtual = botao.dataset.type;
+  });
 
-            document.querySelectorAll(".filter-btn").forEach(function(item) {
-                item.classList.remove("active");
-            });
-
-            botao.classList.add("active");
-            mostrarProdutos();
-        });
-    });
-
-    window.addEventListener("load", mostrarProdutos);
+   window.addEventListener("load", function(e){
+    product_list.innerHTML = "";
+    for(let i = 0; i < lista.length; i++){
+      let item = lista[i];
+      product_list.append(item.card());
+    }
+  });
 </script>
 </body>
 </html>
